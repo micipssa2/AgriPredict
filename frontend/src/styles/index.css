@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #ffffff;
+  color: #2a2a25;
+  font-family: 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Support arabe : police adaptée + alignement par défaut ─── */
+html[lang="ar"], html[lang="ar"] body {
+  font-family: 'Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+}
+html[dir="rtl"] body {
+  text-align: right;
+}
+/* Inverse les icônes flèches courantes en RTL */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+@layer components {
+  /* INPUTS */
+  .input {
+    @apply w-full px-3 py-2 rounded-md border border-olive-200
+           bg-white text-ink-900 text-sm
+           focus:outline-none focus:border-olive-600 focus:ring-2 focus:ring-olive-200
+           disabled:bg-cream-100 disabled:text-ink-400 disabled:cursor-not-allowed
+           transition-colors;
+  }
+  .label {
+    @apply block text-xs font-medium text-ink-700 mb-1.5;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md
+           bg-olive-700 hover:bg-olive-800 active:bg-olive-900
+           text-white font-medium text-sm
+           shadow-soft transition-colors
+           disabled:bg-olive-300 disabled:cursor-not-allowed;
+  }
+  .btn-terra {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md
+           bg-terra-600 hover:bg-terra-700 active:bg-terra-800
+           text-white font-medium text-sm
+           shadow-soft transition-colors
+           disabled:bg-terra-300 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md
+           bg-cream-200 hover:bg-cream-300 active:bg-cream-400
+           text-ink-700 font-medium text-sm
+           transition-colors;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md
+           border border-olive-300 hover:border-olive-500 hover:bg-olive-50
+           text-olive-800 font-medium text-sm
+           transition-colors;
+  }
+
+  /* CARDS */
+  .card {
+    @apply bg-white border border-cream-300 rounded-lg shadow-soft;
+  }
+  .card-padded {
+    @apply bg-white border border-cream-300 rounded-lg shadow-soft p-5;
+  }
+
+  /* BADGES */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Leaflet override */
+.leaflet-container {
+  border-radius: 0.5rem;
+  z-index: 0;
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f4f4f0; }
+::-webkit-scrollbar-thumb { background: #d4d4c8; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #888879; }
+
+/* ── RTL (arabe) : garder les nombres et unités en chiffres latins, non inversés ──
+   Le texte passe en RTL, mais les valeurs numériques (q/ha, mg/kg, dates, montants)
+   restent lisibles à la française (gauche→droite) et ne sont pas réordonnées. */
+[dir="rtl"] .font-mono,
+[dir="rtl"] table td,
+[dir="rtl"] table th,
+[dir="rtl"] input,
+[dir="rtl"] select,
+[dir="rtl"] .recharts-wrapper,
+[dir="rtl"] .num {
+  unicode-bidi: plaintext;
+}
+[dir="rtl"] input[type="number"],
+[dir="rtl"] input[type="date"],
+[dir="rtl"] .font-mono {
+  direction: ltr;
+}
+/* Les graphiques Recharts restent en LTR pour des axes/valeurs cohérents */
+[dir="rtl"] .recharts-surface {
+  direction: ltr;
+}

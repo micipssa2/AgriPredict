@@ -1,0 +1,90 @@
+# ════════════════════════════════════════════════════════════════════
+# AgriPredict — .gitignore
+# ════════════════════════════════════════════════════════════════════
+
+# ─── ML MODELS (gros fichiers, hors git) ───────────────────────────
+# Tous les .joblib des modèles ML (≈50 MB chacun × 20 = ~1 GB)
+backend/app/ml_models/**/*.joblib
+backend/app/ml_models/**/*.pkl
+
+# Manifests / métadonnées / CSV à côté des modèles (cohérence : si pas
+# de .joblib trackés, pas de metadata non plus, sinon git veut tracker
+# des fichiers orphelins)
+backend/app/ml_models/manifest.json
+backend/app/ml_models/RECAP_GLOBAL.csv
+backend/app/ml_models/**/metadata_*.json
+backend/app/ml_models/**/features_schema_*.json
+backend/app/ml_models/**/metriques.csv
+backend/app/ml_models/**/predictions_test_*.csv
+backend/app/ml_models/**/preprocessor_*.joblib
+backend/app/ml_models/**/preprocessor_*.pkl
+
+# On garde quand même le README.md et le .gitkeep
+!backend/app/ml_models/README.md
+!backend/app/ml_models/.gitkeep
+!backend/app/ml_models/**/.gitkeep
+
+# ─── Ancien dossier preprocessing (DEPRECATED, à supprimer) ────────
+backend/app/ml_models/preprocessing/
+
+# ─── Python ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+ENV/
+
+# Conda
+.conda/
+
+# ─── Node / Frontend ───────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+*.local
+.npm/
+.yarn/
+
+# ─── IDE / OS ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Logs / runtime ────────────────────────────────────────────────
+*.log
+logs/
+*.pid
+
+# ─── BD locale / dumps ─────────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+dumps/
+
+# ─── Receipts / uploads runtime (données utilisateur) ──────────────
+backend/data/receipts/
+backend/app/data/receipts/
+
+# ─── Secrets ───────────────────────────────────────────────────────
+.env
+.env.local
+.env.production
+*.pem
+*.key
